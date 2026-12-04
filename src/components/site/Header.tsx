@@ -3,7 +3,7 @@ import { Menu, X } from "lucide-react";
 import { NAV, waLink } from "@/lib/contact";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
-const logo = `${import.meta.env.BASE_URL}favicon.png`;
+const logo = `${import.meta.env.BASE_URL}cas-logo.png`;
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -21,7 +21,7 @@ export function Header() {
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
         <a href="#accueil" aria-label="Corporate African Solutions — accueil" className="block h-16 w-40 overflow-hidden">
-          <img src={logo} alt="Logo Corporate African Solutions" className="h-full w-full scale-[1.9] object-contain" width={160} height={64} />
+          <img src={logo} alt="Logo Corporate African Solutions" className="h-full w-full object-contain" />
         </a>
         <nav aria-label="Navigation principale" className="hidden items-center gap-8 lg:flex">
           {NAV.map((n) => (

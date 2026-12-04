@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
-import { EMAIL, waLink } from "@/lib/contact";
+import { waLink } from "@/lib/contact";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Indiquez votre nom.").max(100),
@@ -39,14 +39,11 @@ export function ContactForm() {
         <p className="eyebrow">Message prêt</p>
         <h3 className="mt-3 text-2xl">Merci {ready.name}.</h3>
         <p className="mt-3 text-sm text-muted-foreground">
-          L'envoi direct depuis le site sera activé prochainement. En attendant, transmettez votre message en un clic :
+          Votre message est prêt. Cliquez ci-dessous pour le transmettre via WhatsApp :
         </p>
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-6">
           <a href={waLink(`${ready.subject}\n\n${body}`)} target="_blank" rel="noopener noreferrer" className="bg-whatsapp px-5 py-3 text-center text-sm font-semibold text-whatsapp-foreground">
             Envoyer via WhatsApp
-          </a>
-          <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(ready.subject)}&body=${encodeURIComponent(body)}`} className="border border-foreground px-5 py-3 text-center text-sm font-semibold">
-            Envoyer par email
           </a>
         </div>
         <button onClick={() => setReady(null)} className="mt-6 text-xs text-muted-foreground underline">

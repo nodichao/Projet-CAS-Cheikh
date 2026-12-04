@@ -8,7 +8,9 @@ import { ContactForm } from "@/components/site/ContactForm";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { ACTIVITIES, ADDRESS, EMAIL, MAP_EMBED, NAV, NINEA, PHONES, RCCM, SLOGAN, WHATSAPP_DISPLAY, waLink } from "@/lib/contact";
 
-const logo = `${import.meta.env.BASE_URL}favicon.png`;
+const logo = `${import.meta.env.BASE_URL}cas-logo.png`;
+const lightLogo = `${import.meta.env.BASE_URL}cas-logo-light.png`;
+const signatureLogo = `${import.meta.env.BASE_URL}chill-and-build.png`;
 
 const TITLE = "Corporate African Solutions (CAS) — Commerce international, Dakar";
 const DESC =
@@ -226,9 +228,11 @@ function Index() {
                 <li><a href={waLink()} {...ext} className="flex items-center gap-3 hover:text-gold"><WhatsAppIcon className="h-4 w-4 text-gold" /> WhatsApp : {WHATSAPP_DISPLAY}</a></li>
                 <li className="flex items-start gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" /> {ADDRESS}</li>
               </ul>
-              <iframe title="Localisation de Corporate African Solutions" src={MAP_EMBED} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="mt-8 h-64 w-full border border-border" />
             </Reveal>
             <Reveal className="lg:col-span-7" delay={100}>
+              <iframe title="Localisation de Corporate African Solutions" src={MAP_EMBED} loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" className="h-64 w-full border border-border lg:h-full lg:min-h-[28rem]" />
+            </Reveal>
+            <Reveal className="lg:col-span-12">
               <ContactForm />
             </Reveal>
           </div>
@@ -239,8 +243,8 @@ function Index() {
       <footer className="bg-ink pb-10 pt-20 text-ink-foreground">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
           <div>
-            <div className="h-24 w-48 overflow-hidden bg-card">
-              <img src={logo} alt="Logo Corporate African Solutions" loading="lazy" className="h-full w-full scale-[1.9] object-contain" />
+            <div className="h-16 w-48 overflow-hidden">
+              <img src={lightLogo} alt="Logo Corporate African Solutions" loading="lazy" className="h-full w-full object-contain" />
             </div>
             <p className="mt-4 text-xs text-ink-foreground/75">NINEA : {NINEA}<br />RCCM : {RCCM}</p>
             <p className="mt-5 font-display text-lg font-light">{SLOGAN}</p>
@@ -270,9 +274,16 @@ function Index() {
             </a>
           </div>
         </div>
-        <p className="mx-auto mt-16 max-w-7xl border-t border-ink-foreground/15 px-5 pt-8 text-xs text-ink-foreground/60 lg:px-8">
-          © {new Date().getFullYear()} Corporate African Solutions SUARL. Tous droits réservés.
-        </p>
+        <div className="mx-auto mt-16 grid max-w-7xl grid-cols-1 items-center gap-4 border-t border-ink-foreground/15 px-5 pt-8 text-xs text-ink-foreground/60 sm:grid-cols-[1fr_auto_1fr] lg:px-8">
+          <p className="text-center sm:text-left">
+            © {new Date().getFullYear()} Corporate African Solutions SUARL. Tous droits réservés.
+          </p>
+          <div className="flex items-center justify-center gap-0.5">
+            <span>Made by</span>
+            <img src={signatureLogo} alt="Chill & Build" loading="lazy" className="h-4 w-auto opacity-80" />
+          </div>
+          <span aria-hidden="true" className="hidden sm:block" />
+        </div>
       </footer>
 
       {/* Floating WhatsApp */}
